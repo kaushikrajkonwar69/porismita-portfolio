@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porismita Neog — Illustrator</title>
+<meta name="description" content="Porismita Neog is an illustrator and visual storyteller: character art, digital painting, charcoal portraits, comics and storyboards.">
+<meta property="og:title" content="Porismita Neog — Illustrator">
+<meta property="og:description" content="Character art, digital painting, charcoal portraits, comics and storyboards.">
+<meta property="og:image" content="assets/work/character-yakshi.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Pinyon+Script&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f8f4e6;
+    --paper:#fffdf6;
+    --ink:#1e1517;
+    --muted:#6f6063;
+    --wine:#8b1e3f;
+    --wine-deep:#5e1129;
+    --line:rgba(30,21,23,.12);
+    --display:"Bebas Neue", "Oswald", Impact, sans-serif;
+    --script:"Pinyon Script", "Snell Roundhand", cursive;
+    --body:"Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --pad:clamp(20px,5vw,72px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{background:var(--cream);color:var(--ink);font-family:var(--body);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  ::selection{background:var(--wine);color:var(--cream)}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+       padding:14px var(--pad);transition:background .3s, box-shadow .3s}
+  .nav.scrolled{background:rgba(248,244,230,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+  .brand{font-family:var(--display);font-size:26px;letter-spacing:.04em;text-decoration:none;color:var(--wine);line-height:1}
+  .brand span{font-family:var(--script);font-size:30px;color:var(--ink);margin-left:2px;letter-spacing:0}
+  .nav ul{display:flex;gap:28px;list-style:none}
+  .nav ul a{text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;position:relative}
+  .nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:2px;background:var(--wine);transition:right .25s}
+  .nav ul a:hover::after{right:0}
+  .nav .hire{background:var(--wine);color:var(--cream);padding:9px 18px;border-radius:99px}
+  .nav .hire::after{display:none}
+  .menu-btn{display:none;background:none;border:0;font:600 13px var(--body);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;
+        padding:110px var(--pad) 60px;position:relative;overflow:hidden}
+  .eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--wine);display:flex;align-items:center;gap:12px}
+  .eyebrow::before{content:"";width:36px;height:2px;background:var(--wine)}
+  .hero > div{min-width:0}
+  .hero h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(60px,13vw,190px);line-height:.82;color:var(--wine);margin-top:22px;letter-spacing:.01em}
+  .hero h1 .script{display:block;text-transform:none;font-family:var(--script);color:var(--ink);font-size:.58em;line-height:.9;margin:-.06em 0 0 .9em;letter-spacing:0}
+  .hero p.lede{max-width:520px;font-size:clamp(16px,1.35vw,19px);color:var(--muted);margin-top:28px;font-weight:300}
+  .hero p.lede strong{color:var(--ink);font-weight:500}
+  .ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none;
+       border:1.5px solid var(--ink);transition:transform .2s, background .2s, color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--ink);color:var(--cream)}
+  .btn.primary:hover{background:var(--wine);border-color:var(--wine)}
+  .btn.ghost:hover{background:var(--ink);color:var(--cream)}
+  .hero-art{position:relative;height:min(78vh,680px)}
+  .hero-art figure{position:absolute;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(40,10,20,.45);cursor:zoom-in;
+                   transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .hero-art figure img{width:100%;height:100%;object-fit:cover}
+  .hero-art .a{width:62%;aspect-ratio:1;right:2%;top:2%;transform:rotate(3deg);z-index:2}
+  .hero-art .b{width:46%;aspect-ratio:1;left:0;top:30%;transform:rotate(-5deg);z-index:3}
+  .hero-art .c{width:44%;aspect-ratio:1;right:8%;bottom:0;transform:rotate(-1.5deg);z-index:1}
+  .hero-art figure:hover{transform:rotate(0) scale(1.03);z-index:5}
+  .scroll-hint{position:absolute;left:var(--pad);bottom:26px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--wine);color:var(--cream);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:1px solid var(--wine-deep)}
+  .marquee div{display:inline-block;animation:slide 38s linear infinite;font-family:var(--display);font-size:28px;letter-spacing:.06em}
+  .marquee span{margin:0 26px}
+  .marquee i{font-style:normal;opacity:.55}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{padding:clamp(72px,10vw,130px) var(--pad)}
+  .sec-head{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+  .sec-num{font-family:var(--display);font-size:20px;color:var(--wine);letter-spacing:.1em;grid-column:1/-1}
+  .sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(48px,7vw,96px);line-height:.9;letter-spacing:.01em}
+  .sec-head h2 em{font-family:var(--script);font-style:normal;color:var(--wine);font-size:.8em;letter-spacing:0;margin-left:.1em}
+  .sec-head p{color:var(--muted);max-width:520px;justify-self:end;font-size:15px;padding-bottom:10px}
+  .alt{background:var(--paper)}
+  .dark{background:var(--ink);color:var(--cream)}
+  .dark .sec-head p{color:rgba(248,244,230,.65)}
+  .dark .sec-num{color:#e0728f}
+  .dark .sec-head h2 em{color:#e0728f}
+
+  /* filters */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
+  .filters button{font:500 13px var(--body);letter-spacing:.04em;padding:9px 18px;border-radius:99px;border:1.5px solid var(--line);
+                  background:transparent;color:var(--ink);cursor:pointer;transition:all .2s}
+  .filters button:hover{border-color:var(--ink)}
+  .filters button.on{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+  .filters button sup{font-size:10px;opacity:.6;margin-left:3px}
+
+  /* masonry */
+  .masonry{display:flex;gap:18px;align-items:flex-start}
+  .masonry .col{flex:1;min-width:0}
+  .tile{break-inside:avoid;margin:0 0 18px;position:relative;border-radius:5px;overflow:hidden;cursor:zoom-in;background:#e9e3d0;
+        opacity:0;transform:translateY(24px);transition:opacity .7s, transform .7s}
+  .tile.in{opacity:1;transform:none}
+  .tile.hide{display:none}
+  .tile img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .tile:hover img{transform:scale(1.04)}
+  .tile figcaption{position:absolute;inset:auto 0 0 0;padding:40px 18px 16px;color:#fff;
+                   background:linear-gradient(transparent,rgba(20,8,12,.82));opacity:0;transform:translateY(8px);transition:all .3s}
+  .tile:hover figcaption,.tile:focus-visible figcaption{opacity:1;transform:none}
+  .tile figcaption b{display:block;font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:.04em;line-height:1.1}
+  .tile figcaption small{font-size:12px;opacity:.85;letter-spacing:.04em}
+  .tag{position:absolute;top:12px;left:12px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+       background:rgba(248,244,230,.92);color:var(--ink);padding:4px 9px;border-radius:99px}
+
+  /* traditional */
+  .trad{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+  .trad .tile{margin:0}
+  .trad .tile:first-child{grid-row:span 2}
+  .trad .tile img{height:100%;object-fit:cover}
+  .trad .wide{grid-column:span 2}
+
+  /* comic */
+  .comic{display:grid;grid-template-columns:1.1fr 2fr;gap:clamp(24px,4vw,56px);align-items:start}
+  .comic-cover{position:sticky;top:96px}
+  .comic-cover .tile{box-shadow:0 30px 60px -25px rgba(0,0,0,.7)}
+  .comic-meta{margin-top:24px}
+  .comic-meta h3{font-family:var(--display);font-weight:400;font-size:44px;letter-spacing:.04em;line-height:1}
+  .comic-meta p{color:rgba(248,244,230,.72);margin-top:10px;font-size:15px}
+  .comic-meta ul{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .comic-meta li{font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(248,244,230,.3);padding:5px 11px;border-radius:99px}
+  .pages{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .pages .tile{margin:0;background:#fff}
+  .pages .tile:nth-child(2){transform:translateY(40px)}
+  .pages .tile.in:nth-child(2){transform:translateY(40px)}
+
+  /* process */
+  .process{display:grid;grid-template-columns:repeat(5,1fr) 1.6fr;gap:14px;align-items:end;counter-reset:step}
+  .step{counter-increment:step}
+  .step .tile{margin:0;background:#fff;aspect-ratio:1}
+  .step .tile img{height:100%;object-fit:cover}
+  .step p{margin-top:12px;font-size:13px;font-weight:500;display:flex;gap:8px;align-items:baseline}
+  .step p::before{content:"0" counter(step);font-family:var(--display);font-size:22px;color:var(--wine);line-height:1}
+  .step span{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
+  .step.final p::before{content:"✦"}
+
+  /* storyboard + studies */
+  .board{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .board .tile{margin:0;aspect-ratio:3/2;background:#fff}
+  .board .tile img{width:100%;height:100%;object-fit:cover}
+  .board .note{grid-column:span 1;display:flex;flex-direction:column;justify-content:center;padding:10px 6px}
+  .board .note h3{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.03em;line-height:1}
+  .board .note p{color:var(--muted);font-size:14px;margin-top:10px}
+  .studies{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(56px,7vw,90px)}
+  .studies .tile{margin:0;aspect-ratio:4/3;background:#fff}
+  .studies .tile img{height:100%;object-fit:cover}
+  .sub-head{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.03em;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .sub-head small{font-family:var(--body);font-size:14px;color:var(--muted);letter-spacing:0}
+
+  /* design */
+  .posters{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+  .posters .tile{margin:0}
+
+  /* about */
+  .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,6vw,96px);align-items:start}
+  .portrait{position:relative}
+  .portrait .frame{border-radius:200px 200px 6px 6px;overflow:hidden;aspect-ratio:3/4;background:var(--wine)}
+  .portrait .frame img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+  .portrait .stamp{position:absolute;right:-18px;bottom:40px;width:120px;height:120px;border-radius:50%;background:var(--wine);color:var(--cream);
+                   display:grid;place-items:center;text-align:center;font-family:var(--display);font-size:18px;line-height:1.05;letter-spacing:.06em;
+                   transform:rotate(-10deg);box-shadow:0 14px 30px -10px rgba(94,17,41,.6)}
+  .about .bio{font-size:clamp(18px,1.6vw,22px);font-weight:300;line-height:1.6}
+  .about .bio strong{font-weight:500;color:var(--wine)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:44px}
+  .cols h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--wine);margin-bottom:14px;font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips span{font-size:13px;padding:7px 14px;border-radius:99px;background:var(--paper);border:1px solid var(--line)}
+  .xp{list-style:none;display:grid;gap:22px}
+  .xp li{border-left:2px solid var(--wine);padding-left:16px}
+  .xp b{display:block;font-weight:600}
+  .xp em{font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .xp p{font-size:14px;color:var(--muted);margin-top:6px}
+
+  /* contact */
+  .contact{background:var(--wine);color:var(--cream);text-align:center;padding:clamp(90px,12vw,160px) var(--pad);position:relative;overflow:hidden}
+  .contact .eyebrow{justify-content:center;color:rgba(248,244,230,.8)}
+  .contact .eyebrow::before{background:rgba(248,244,230,.8)}
+  .contact h2{font-family:var(--display);font-weight:400;font-size:clamp(56px,10vw,150px);line-height:.88;margin-top:22px}
+  .contact h2 em{font-family:var(--script);font-style:normal;display:block;font-size:.55em;color:#ffd5df}
+  .contact p{max-width:540px;margin:24px auto 0;color:rgba(248,244,230,.8)}
+  .mail{display:inline-block;margin-top:40px;font-size:clamp(18px,2.6vw,30px);font-weight:500;color:var(--cream);text-decoration:none;
+        border-bottom:2px solid rgba(248,244,230,.4);padding-bottom:4px;transition:border-color .2s}
+  .mail:hover{border-color:var(--cream)}
+  .links{display:flex;justify-content:center;gap:12px;margin-top:36px;flex-wrap:wrap}
+  .links a{border:1.5px solid rgba(248,244,230,.45);padding:11px 22px;border-radius:99px;text-decoration:none;font-size:14px;transition:all .2s}
+  .links a:hover{background:var(--cream);color:var(--wine);border-color:var(--cream)}
+  footer{background:var(--wine-deep);color:rgba(248,244,230,.6);font-size:12px;display:flex;justify-content:space-between;padding:20px var(--pad);flex-wrap:wrap;gap:8px}
+
+  /* ---------- lightbox ---------- */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(18,8,11,.95);display:none;grid-template-columns:64px 1fr 64px;grid-template-rows:1fr auto;align-items:center}
+  .lb.open{display:grid}
+  .lb .stage{grid-column:2;grid-row:1;height:100%;display:grid;place-items:center;padding:56px 0 10px;min-height:0}
+  .lb img{max-height:calc(100vh - 150px);max-width:100%;object-fit:contain;border-radius:3px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .lb .cap{grid-column:1/-1;grid-row:2;text-align:center;color:var(--cream);padding:14px 20px 26px}
+  .lb .cap b{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:.05em;display:block;line-height:1.1}
+  .lb .cap span{font-size:13px;color:rgba(248,244,230,.7);max-width:640px;display:inline-block}
+  .lb .cap i{font-style:normal;font-size:11px;letter-spacing:.15em;color:rgba(248,244,230,.45);display:block;margin-top:6px}
+  .lb button{background:none;border:0;color:var(--cream);cursor:pointer;font-size:34px;width:64px;height:64px;opacity:.7;transition:opacity .2s}
+  .lb button:hover{opacity:1}
+  .lb .prev{grid-column:1;grid-row:1}
+  .lb .next{grid-column:3;grid-row:1}
+  .lb .close{position:absolute;top:8px;right:12px;font-size:30px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1000px){
+    .hero{grid-template-columns:1fr;padding-top:100px}
+    .hero-art{height:min(90vw,560px)}
+    .sec-head{grid-template-columns:1fr}
+    .sec-head p{justify-self:start}
+    .comic{grid-template-columns:1fr}
+    .comic-cover{position:static;max-width:420px}
+    .process{grid-template-columns:repeat(3,1fr)}
+    .step.final{grid-column:span 3}
+    .posters{grid-template-columns:repeat(2,1fr)}
+    .about{grid-template-columns:1fr}
+    .portrait{max-width:380px}
+    .board,.studies{grid-template-columns:repeat(2,1fr)}
+    .board .note{grid-column:1/-1}
+  }
+  @media (max-width:760px){
+    .nav ul{position:fixed;inset:60px 0 auto 0;flex-direction:column;gap:0;background:var(--cream);padding:8px var(--pad) 20px;
+            box-shadow:0 10px 30px rgba(0,0,0,.1);display:none}
+    .nav ul.open{display:flex}
+    .nav ul li{border-bottom:1px solid var(--line)}
+    .nav ul a{display:block;padding:14px 0}
+    .nav .hire{display:inline-block;margin-top:14px}
+    .menu-btn{display:block}
+    .brand{font-size:22px}.brand span{font-size:24px}
+    .hero h1{font-size:clamp(54px,17vw,110px)}
+    .trad{grid-template-columns:1fr 1fr}
+    .trad .tile:first-child{grid-column:span 2;grid-row:auto}
+    .pages{grid-template-columns:1fr 1fr}
+    .pages .tile:nth-child(2),.pages .tile.in:nth-child(2){transform:none}
+    .cols{grid-template-columns:1fr}
+    .portrait .stamp{right:10px;width:96px;height:96px;font-size:15px}
+    .board,.studies{grid-template-columns:1fr}
+    .lb{grid-template-columns:44px 1fr 44px}
+    .lb button{width:44px}
+    .tile figcaption{opacity:1;transform:none;padding:30px 12px 10px}
+    .tile figcaption b{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .tile{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">PORISMITA<span>Neog</span></a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <ul id="menu">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#comic">Comics</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a class="hire" href="#contact">Hire me</a></li>
+  </ul>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div>
+    <div class="eyebrow">Illustrator &amp; Visual Storyteller</div>
+    <h1>Porismita<span class="script">Neog</span></h1>
+    <p class="lede">I paint characters and worlds that sit between <strong>realism and fantasy</strong>, from charcoal portraits and folklore-inspired character art to comics, environments and storyboards.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#work">View portfolio →</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-label="Featured artwork">
+    <figure class="a" data-lb="hero" data-src="assets/work/env-monoliths.jpg" data-title="Standing Stones" data-cap="Environment painting · golden-hour light study"><img src="assets/work/env-monoliths-sm.jpg" alt="Painted moss-covered stone pillars rising from still water at golden hour"></figure>
+    <figure class="b" data-lb="hero" data-src="assets/work/character-yakshi.jpg" data-title="Yakshi" data-cap="Character illustration · Kerala folklore reimagined"><img src="assets/work/character-yakshi-sm.jpg" alt="A woman in a Kerala kasavu saree holding a lotus and umbrella, scales on her skin, a fanged maw behind her"></figure>
+    <figure class="c" data-lb="hero" data-src="assets/work/character-green.jpg" data-title="Lime" data-cap="Character portrait · neon palette"><img src="assets/work/character-green-sm.jpg" alt="Character portrait of a woman with lime green hair and a tattooed jacket"></figure>
+  </div>
+  <div class="scroll-hint">Scroll ↓</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Character Design</span><i>✦</i><span>Digital Painting</span><i>✦</i><span>Charcoal Portraits</span><i>✦</i><span>Comics</span><i>✦</i><span>Storyboarding</span><i>✦</i><span>Environments</span><i>✦</i><span>Visual Storytelling</span><i>✦</i>
+  <span>Character Design</span><i>✦</i><span>Digital Painting</span><i>✦</i><span>Charcoal Portraits</span><i>✦</i><span>Comics</span><i>✦</i><span>Storyboarding</span><i>✦</i><span>Environments</span><i>✦</i><span>Visual Storytelling</span><i>✦</i>
+</div></div>
+
+<!-- ================= SELECTED WORK ================= -->
+<section id="work">
+  <div class="sec-head">
+    <div class="sec-num">01 — Selected work</div>
+    <h2>Digital <em>illustration</em></h2>
+    <p>Characters, portraits and places, painted digitally. Click any piece to see it full size.</p>
+  </div>
+  <div class="filters" id="filters" role="tablist"></div>
+  <div class="masonry" id="gallery"></div>
+</section>
+
+<!-- ================= TRADITIONAL ================= -->
+<section id="traditional" class="alt">
+  <div class="sec-head">
+    <div class="sec-num">02 — Traditional</div>
+    <h2>Charcoal <em>portraits</em></h2>
+    <p>Commissioned charcoal and graphite portraits, drawn by hand for private clients. Close study of likeness, texture and fabric.</p>
+  </div>
+  <div class="trad">
+    <figure class="tile" data-lb="trad" data-src="assets/work/sketch-bride.jpg" data-title="The Bride" data-cap="Charcoal on paper · jewellery and embroidery study"><img loading="lazy" src="assets/work/sketch-bride-sm.jpg" alt="Charcoal drawing of a bride in heavy jewellery and an embroidered shawl"></figure>
+    <figure class="tile" data-lb="trad" data-src="assets/work/sketch-mother.jpg" data-title="Mother &amp; Child" data-cap="Charcoal on paper · commission"><img loading="lazy" src="assets/work/sketch-mother-sm.jpg" alt="Charcoal drawing of a mother holding a sleeping baby"></figure>
+    <figure class="tile" data-lb="trad" data-src="assets/work/sketch-saree-smile.jpg" data-title="Portrait in Saree" data-cap="Charcoal on paper · commission"><img loading="lazy" src="assets/work/sketch-saree-smile-sm.jpg" alt="Framed charcoal portrait of a smiling woman in a patterned saree"></figure>
+    <figure class="tile wide" data-lb="trad" data-src="assets/work/sketch-couple.jpg" data-title="The Couple" data-cap="Charcoal on paper · commission"><img loading="lazy" src="assets/work/sketch-couple-sm.jpg" alt="Charcoal portrait of a couple in sunglasses"></figure>
+  </div>
+</section>
+
+<!-- ================= COMIC ================= -->
+<section id="comic" class="dark">
+  <div class="sec-head">
+    <div class="sec-num">03 — Sequential art</div>
+    <h2>Comics <em>&amp; story</em></h2>
+    <p>Writing, paneling, lettering and inking a story from start to finish.</p>
+  </div>
+  <div class="comic">
+    <div class="comic-cover">
+      <figure class="tile" data-lb="comic" data-src="assets/work/comic-cover.jpg" data-title="Dear Friend — Cover" data-cap="Original short comic · full-colour cover"><img loading="lazy" src="assets/work/comic-cover-sm.jpg" alt="Comic cover: two boys sitting back to back among lotus leaves with a golden fish leaping above"></figure>
+      <div class="comic-meta">
+        <h3>Dear Friend</h3>
+        <p>An original short comic about two brothers and Lily, the fish they befriend. Wanting to keep her close, they face a hard choice and learn when to let go.</p>
+        <ul><li>Story</li><li>Paneling</li><li>Inks &amp; tones</li><li>Lettering</li><li>Cover art</li></ul>
+      </div>
+    </div>
+    <div class="pages">
+      <figure class="tile" data-lb="comic" data-src="assets/work/comic-page-1.jpg" data-title="Dear Friend — Page" data-cap="Greyscale interior page"><img loading="lazy" src="assets/work/comic-page-1-sm.jpg" alt="Comic page: the brothers run to the river every morning to meet the fish"></figure>
+      <figure class="tile" data-lb="comic" data-src="assets/work/comic-page-2.jpg" data-title="Dear Friend — Page" data-cap="Greyscale interior page"><img loading="lazy" src="assets/work/comic-page-2-sm.jpg" alt="Comic page: the boys carry the fish to the river at night"></figure>
+      <figure class="tile" data-lb="comic" data-src="assets/work/comic-page-3.jpg" data-title="Dear Friend — The End" data-cap="Greyscale interior page"><img loading="lazy" src="assets/work/comic-page-3-sm.jpg" alt="Final comic page: the brothers release Lily into the river and say goodbye"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="sec-head">
+    <div class="sec-num">04 — Process</div>
+    <h2>From rough <em>to render</em></h2>
+    <p>How a character illustration gets built, from the first gesture to final lighting. The same pipeline scales to clients, studios and deadlines.</p>
+  </div>
+  <div class="process">
+    <div class="step"><figure class="tile" data-lb="process" data-src="assets/work/process-1-roughs.jpg" data-title="01 · Roughs" data-cap="Gesture, composition and perspective guides"><img loading="lazy" src="assets/work/process-1-roughs-sm.jpg" alt="Rough gesture sketch of an archer"></figure><p>Roughs</p></div>
+    <div class="step"><figure class="tile" data-lb="process" data-src="assets/work/process-2-lineart.jpg" data-title="02 · Line art" data-cap="Clean, confident line"><img loading="lazy" src="assets/work/process-2-lineart-sm.jpg" alt="Clean line art of the archer"></figure><p>Line art</p></div>
+    <div class="step"><figure class="tile" data-lb="process" data-src="assets/work/process-3-flats.jpg" data-title="03 · Flat colours" data-cap="Palette and value blocking"><img loading="lazy" src="assets/work/process-3-flats-sm.jpg" alt="Archer with flat colours"></figure><p>Flat colours</p></div>
+    <div class="step"><figure class="tile" data-lb="process" data-src="assets/work/process-4-shadows.jpg" data-title="04 · Shadows" data-cap="Form shadows and cast shadows"><img loading="lazy" src="assets/work/process-4-shadows-sm.jpg" alt="Archer with shadows added"></figure><p>Shadows</p></div>
+    <div class="step"><figure class="tile" data-lb="process" data-src="assets/work/process-5-light.jpg" data-title="05 · Light &amp; makeup" data-cap="Highlights, rim light and finishing details"><img loading="lazy" src="assets/work/process-5-light-sm.jpg" alt="Archer with lighting and makeup details"></figure><p>Light &amp; makeup</p></div>
+    <div class="step final"><figure class="tile" data-lb="process" data-src="assets/work/process-6-final.jpg" data-title="The Archer — Final" data-cap="Final illustration with background treatment"><img loading="lazy" src="assets/work/process-6-final-sm.jpg" alt="Final illustration of the archer in a blue saree with a golden bow"></figure><p>Final artwork</p></div>
+  </div>
+</section>
+
+<!-- ================= STORYBOARD + STUDIES ================= -->
+<section id="storyboard" class="alt">
+  <div class="sec-head">
+    <div class="sec-num">05 — Pre-production</div>
+    <h2>Storyboards <em>&amp; studies</em></h2>
+    <p>Thinking in shots and sequences, and the daily figure drawing behind it all.</p>
+  </div>
+  <div class="board">
+    <div class="note">
+      <h3>Music video storyboard</h3>
+      <p>A college student falls for a girl he meets in the campus canteen, and spends the song wondering if she feels the same. Shot planning, framing and acting beats.</p>
+    </div>
+    <figure class="tile" data-lb="board" data-src="assets/work/storyboard-1.jpg" data-title="Storyboard · Sheet 1" data-cap="Music video storyboard"><img loading="lazy" src="assets/work/storyboard-1-sm.jpg" alt="Storyboard sheet with six panels"></figure>
+    <figure class="tile" data-lb="board" data-src="assets/work/storyboard-2.jpg" data-title="Storyboard · Sheet 2" data-cap="Music video storyboard"><img loading="lazy" src="assets/work/storyboard-2-sm.jpg" alt="Storyboard sheet with close-ups of eyes and faces"></figure>
+    <figure class="tile" data-lb="board" data-src="assets/work/storyboard-3.jpg" data-title="Storyboard · Sheet 3" data-cap="Music video storyboard"><img loading="lazy" src="assets/work/storyboard-3-sm.jpg" alt="Storyboard sheet"></figure>
+    <figure class="tile" data-lb="board" data-src="assets/work/storyboard-4.jpg" data-title="Storyboard · Sheet 4" data-cap="Music video storyboard"><img loading="lazy" src="assets/work/storyboard-4-sm.jpg" alt="Storyboard sheet"></figure>
+    <figure class="tile" data-lb="board" data-src="assets/work/storyboard-5.jpg" data-title="Storyboard · Sheet 5" data-cap="Music video storyboard"><img loading="lazy" src="assets/work/storyboard-5-sm.jpg" alt="Storyboard sheet"></figure>
+  </div>
+
+  <div>
+    <h3 class="sub-head" style="margin-top:clamp(56px,7vw,90px)">Figure &amp; gesture practice <small>Anatomy, proportion and movement studies</small></h3>
+    <div class="studies" style="margin-top:24px">
+      <figure class="tile" data-lb="study" data-src="assets/work/study-1.jpg" data-title="Gesture study" data-cap="Pencil"><img loading="lazy" src="assets/work/study-1-sm.jpg" alt="Pencil gesture drawings of figures"></figure>
+      <figure class="tile" data-lb="study" data-src="assets/work/study-2.jpg" data-title="Gesture study" data-cap="Pencil"><img loading="lazy" src="assets/work/study-2-sm.jpg" alt="Pencil character pose studies"></figure>
+      <figure class="tile" data-lb="study" data-src="assets/work/study-3.jpg" data-title="Gesture study" data-cap="Pencil"><img loading="lazy" src="assets/work/study-3-sm.jpg" alt="Pencil figure studies in motion"></figure>
+      <figure class="tile" data-lb="study" data-src="assets/work/study-4.jpg" data-title="Gesture study" data-cap="Pencil"><img loading="lazy" src="assets/work/study-4-sm.jpg" alt="Pencil action pose studies"></figure>
+      <figure class="tile" data-lb="study" data-src="assets/work/study-5.jpg" data-title="Gesture study" data-cap="Pencil"><img loading="lazy" src="assets/work/study-5-sm.jpg" alt="Pencil figure studies of seated and standing poses"></figure>
+      <figure class="tile" data-lb="study" data-src="assets/work/study-6.jpg" data-title="Anatomy study" data-cap="Red pencil · simplified forms"><img loading="lazy" src="assets/work/study-6-sm.jpg" alt="Red pencil anatomy studies using box forms"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GRAPHIC DESIGN ================= -->
+<section id="design">
+  <div class="sec-head">
+    <div class="sec-num">06 — Graphic design</div>
+    <h2>Posters <em>&amp; promo</em></h2>
+    <p>Event posters and social campaign graphics: layout, type and brand-ready deliverables.</p>
+  </div>
+  <div class="posters">
+    <figure class="tile" data-lb="poster" data-src="assets/work/poster-srishti-1.jpg" data-title="Srishti Bloom Fest" data-cap="Event poster · variant A"><img loading="lazy" src="assets/work/poster-srishti-1-sm.jpg" alt="Srishti Bloom Fest poster with carnations and a woven textile pattern"></figure>
+    <figure class="tile" data-lb="poster" data-src="assets/work/poster-srishti-2.jpg" data-title="Srishti Bloom Fest" data-cap="Event poster · variant B"><img loading="lazy" src="assets/work/poster-srishti-2-sm.jpg" alt="Srishti Bloom Fest poster with pink orchids"></figure>
+    <figure class="tile" data-lb="poster" data-src="assets/work/poster-meet-greet.jpg" data-title="Meet &amp; Greet 2.0" data-cap="Anime club event poster"><img loading="lazy" src="assets/work/poster-meet-greet-sm.jpg" alt="Meet and Greet 2.0 anime club event poster"></figure>
+    <figure class="tile" data-lb="poster" data-src="assets/work/poster-gift-shop.jpg" data-title="Your One Stop Gift Shop" data-cap="Social media promo"><img loading="lazy" src="assets/work/poster-gift-shop-sm.jpg" alt="Promotional poster for a snack bouquet gift shop"></figure>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="alt">
+  <div class="about">
+    <div class="portrait">
+      <div class="frame"><img loading="lazy" src="assets/work/about-photo.jpg" alt="Portrait of Porismita Neog"></div>
+      <div class="stamp">OPEN TO<br>WORK</div>
+    </div>
+    <div>
+      <div class="sec-head" style="margin-bottom:28px">
+        <div class="sec-num">07 — About</div>
+        <h2>Hello, I'm <em>Pori</em></h2>
+      </div>
+      <p class="bio">I'm a visual artist who is <strong>passionate about storytelling</strong>. My work blends realism and fantasy with a strong sense of aesthetics, and I adapt easily across art styles, from painterly portraits to manga and cartoon. Right now I'm expanding into <strong>2D animation</strong>.</p>
+
+      <div class="cols">
+        <div>
+          <h4>Skills</h4>
+          <div class="chips">
+            <span>Digital illustration</span><span>Character design</span><span>Visual storytelling</span>
+            <span>Charcoal sketching</span><span>Fashion rendering</span><span>Anatomy &amp; proportion</span>
+            <span>Comics</span><span>Storyboarding</span>
+          </div>
+          <h4 style="margin-top:30px">Software</h4>
+          <div class="chips">
+            <span>Krita</span><span>Clip Studio Paint</span><span>ibisPaint X</span><span>Adobe After Effects</span><span>Canva</span>
+          </div>
+        </div>
+        <div>
+          <h4>Experience</h4>
+          <ul class="xp">
+            <li><b>Freelance Artist</b><em>2025 — Present</em>
+              <p>Commissioned charcoal portraits and digital artworks. Work directly with clients and deliver within agreed timelines.</p></li>
+            <li><b>Graphic Designer · Sugaree</b><em>2021</em>
+              <p>Designed posters, promotional graphics and campaign materials; managed social media content and posts.</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="eyebrow">Available for full-time &amp; freelance</div>
+  <h2>Let's make<em>something beautiful</em></h2>
+  <p>Illustration, character design, comics, storyboards or commissions. I'd love to hear about your project or team.</p>
+  <a class="mail" href="mailto:neogporismita89@gmail.com">neogporismita89@gmail.com</a>
+  <div class="links">
+    <a href="https://instagram.com/poriswapen" target="_blank" rel="noopener">Instagram · @poriswapen</a>
+    <a href="tel:+918822353267">+91 88223 53267</a>
+    <a href="https://wa.me/918822353267" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</section>
+<footer>
+  <span>© <span id="yr"></span> Porismita Neog. All artwork © the artist.</span>
+  <span>Fan art pieces are tributes to their original creators.</span>
+</footer>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+  <button class="close" aria-label="Close">✕</button>
+  <button class="prev" aria-label="Previous">‹</button>
+  <div class="stage"><img id="lbImg" alt=""></div>
+  <button class="next" aria-label="Next">›</button>
+  <div class="cap"><b id="lbTitle"></b><span id="lbCap"></span><i id="lbCount"></i></div>
+</div>
+
+<script>
+/* ---------- Gallery data: edit titles / captions here ---------- */
+const WORKS = [
+  ["character-yakshi","Yakshi","character","Kerala folklore reimagined: grace in front, a monster's maw behind"],
+  ["env-monoliths","Standing Stones","environment","Environment painting · golden-hour light"],
+  ["portrait-kisses","Kiss Marks","portrait","Painterly portrait · skin, gloss and glass"],
+  ["character-green","Lime","character","Character portrait · neon palette"],
+  ["fanart-dragon-duel","Fire vs. Water","fanart","Pokémon fan art · Charizard vs. Greninja"],
+  ["env-swing","Afternoon Swing","environment","Character in environment · garden veranda"],
+  ["portrait-blonde","Pout","portrait","Semi-realistic portrait · rendering study"],
+  ["character-sorceress","Scarlet Sorceress","character","Character illustration · magic and motion"],
+  ["fanart-fire-child","Born of Flame","fanart","Ne Zha fan art · fire and ribbon effects"],
+  ["env-mountain-tree","Hillside Shade","environment","Landscape painting · dappled light"],
+  ["character-red-hair","Glance","character","Character illustration · split-light composition"],
+  ["character-knight","The Cavalier","character","Character design · armoured rider"],
+  ["fanart-bedroom-scene","Lazy Afternoon","fanart","Bleach fan art · interior scene, high-angle perspective"],
+  ["still-tomato","Still Life: Tomato","portrait","Digital still life · material and light study"],
+  ["character-crimson","Crimson","character","Character illustration · monochrome red"],
+  ["env-buffalo","River Rest","environment","Character in environment · rural river scene"],
+  ["character-rivals","Back to Back","character","Character key art · rivals"],
+  ["expression-grimace","Grit","portrait","Expression study"],
+  ["env-tower","Twilight Tower","environment","Environment concept · colour and mood"],
+  ["character-silver","Silver","character","Character design · costume and accessories"],
+  ["fanart-striped-hat","The Shopkeeper","fanart","Bleach fan art · Urahara"],
+  ["manga-embrace","Caught!","character","Manga-style key art · speed and impact"],
+  ["character-veena-angel","Song of Wings","character","Character illustration · winged musician"],
+  ["env-skull-cave","Bone Cavern","environment","Character in environment · dark fantasy"],
+  ["env-forest","Summer Canopy","environment","Background painting · foliage study"],
+];
+const CATS = {all:"All work", character:"Characters", environment:"Environments", portrait:"Portraits & studies", fanart:"Fan art"};
+const TAG = {character:"Character", environment:"Environment", portrait:"Portrait", fanart:"Fan art"};
+
+const gallery = document.getElementById('gallery');
+const tiles = WORKS.map(([f,t,c,cap], i) => `
+  <figure class="tile" tabindex="0" data-i="${i}" data-cat="${c}" data-lb="work" data-src="assets/work/${f}.jpg" data-title="${t}" data-cap="${cap}">
+    <img loading="lazy" src="assets/work/${f}-sm.jpg" alt="${t}: ${cap}">
+    ${c==='fanart' ? '<span class="tag">Fan art</span>' : ''}
+    <figcaption><b>${t}</b><small>${cap}</small></figcaption>
+  </figure>`).join('');
+const holder = document.createElement('div'); holder.innerHTML = tiles;
+const allTiles = [...holder.children];
+// height/width ratios so each tile drops into the shortest column, keeping ranking order left-to-right
+const RATIO = {"env-monoliths":0.99,"portrait-kisses":1.154,"fanart-fire-child":0.714,"env-mountain-tree":0.75,"still-tomato":0.99,
+               "character-rivals":1.316,"env-tower":0.75,"env-forest":0.75};
+let colCount = 0;
+function layout(force){
+  const n = innerWidth > 1000 ? 3 : innerWidth > 600 ? 2 : 1;
+  if(n === colCount && !force) return; colCount = n;
+  const cols = Array.from({length:n}, () => { const d = document.createElement('div'); d.className = 'col'; return d; });
+  const h = new Array(n).fill(0);
+  allTiles.filter(t => !t.classList.contains('hide')).forEach(t => {
+    const k = h.indexOf(Math.min(...h));
+    cols[k].appendChild(t);
+    h[k] += (RATIO[WORKS[t.dataset.i][0]] || 1) + 0.04;
+  });
+  gallery.replaceChildren(...cols);
+}
+layout();
+addEventListener('resize', () => layout());
+
+const filters = document.getElementById('filters');
+filters.innerHTML = Object.entries(CATS).map(([k,v]) => {
+  const n = k==='all' ? WORKS.length : WORKS.filter(w=>w[2]===k).length;
+  return `<button role="tab" data-f="${k}" class="${k==='all'?'on':''}">${v}<sup>${n}</sup></button>`;
+}).join('');
+filters.addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  filters.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x===b));
+  const f = b.dataset.f;
+  allTiles.forEach(t => {
+    const show = f==='all' || t.dataset.cat===f;
+    t.classList.toggle('hide', !show);
+    if(show){ t.classList.add('in'); }
+  });
+  layout(true);
+});
+
+/* ---------- reveal on scroll ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }), {rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.tile').forEach(t => io.observe(t));
+
+/* ---------- nav ---------- */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30), {passive:true});
+const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
+menuBtn.onclick = () => { const o = menu.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o); menuBtn.textContent = o ? 'Close' : 'Menu'; };
+menu.addEventListener('click', e => { if(e.target.tagName==='A'){ menu.classList.remove('open'); menuBtn.textContent='Menu'; menuBtn.setAttribute('aria-expanded',false);} });
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ---------- lightbox ---------- */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
+      lbTitle = document.getElementById('lbTitle'), lbCap = document.getElementById('lbCap'), lbCount = document.getElementById('lbCount');
+let group = [], idx = 0, lastFocus = null;
+function show(i){
+  idx = (i + group.length) % group.length;
+  const el = group[idx];
+  lbImg.src = el.dataset.src; lbImg.alt = el.querySelector('img').alt;
+  lbTitle.innerHTML = el.dataset.title; lbCap.textContent = el.dataset.cap || '';
+  lbCount.textContent = group.length > 1 ? `${idx+1} / ${group.length}` : '';
+  const nb = group[(idx+1)%group.length]; if(nb) new Image().src = nb.dataset.src;
+}
+function open(el){
+  group = [...document.querySelectorAll(`[data-lb="${el.dataset.lb}"]`)].filter(x => !x.classList.contains('hide'));
+  if(el.dataset.i) group.sort((a,b) => a.dataset.i - b.dataset.i);
+  lastFocus = el; lb.classList.add('open'); document.body.style.overflow='hidden';
+  show(group.indexOf(el)); lb.querySelector('.close').focus();
+}
+function close(){ lb.classList.remove('open'); document.body.style.overflow=''; lbImg.src=''; lastFocus && lastFocus.focus(); }
+document.addEventListener('click', e => { const t = e.target.closest('[data-lb]'); if(t && !lb.contains(t)) open(t); });
+document.addEventListener('keydown', e => {
+  if(lb.classList.contains('open')){
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowRight') show(idx+1);
+    if(e.key==='ArrowLeft') show(idx-1);
+  } else if(e.key==='Enter' && document.activeElement.matches('[data-lb]')) open(document.activeElement);
+});
+lb.querySelector('.close').onclick = close;
+lb.querySelector('.prev').onclick = () => show(idx-1);
+lb.querySelector('.next').onclick = () => show(idx+1);
+lb.addEventListener('click', e => { if(e.target===lb || e.target.classList.contains('stage')) close(); });
+let sx=0; lb.addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sx; if(Math.abs(d)>50) show(idx + (d<0?1:-1)); });
+</script>
+</body>
+</html>
